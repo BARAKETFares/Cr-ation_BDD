@@ -16,16 +16,6 @@ CREATE TABLE PLATFORM(
 	platformName VARCHAR(100) UNIQUE
 )
 
-CREATE TABLE SALES(
-	idSale int PRIMARY KEY NOT NULL,
-	
-	na_sales decimal(6,2) NOT NULL,
-	eu_sales decimal(6,2) NOT NULL,
-	jp_sales decimal(6,2) NOT NULL,
-	other_sales decimal(6,2) NOT NULL,
-	global_sales decimal(6,2) NOT NULL
-)
-
 CREATE TABLE GAMES(
 	idGame int PRIMARY KEY NOT NULL,
 	gameName VARCHAR(200) NOT NULL,
@@ -35,6 +25,16 @@ CREATE TABLE GAMES(
 	idPublisher int FOREIGN KEY REFERENCES PUBLISHER(idPublisher) NOT NULL,
 
 	year int NOT NULL,
+)
 
-	idSale int FOREIGN KEY REFERENCES SALES(idSale)
+CREATE TABLE SALES(
+	idSale int PRIMARY KEY NOT NULL,
+	
+	na_sales decimal(6,2) NOT NULL,
+	eu_sales decimal(6,2) NOT NULL,
+	jp_sales decimal(6,2) NOT NULL,
+	other_sales decimal(6,2) NOT NULL,
+	global_sales decimal(6,2) NOT NULL,
+
+	idGame int FOREIGN KEY REFERENCES GAMES(idGame) NOT NULL
 )
